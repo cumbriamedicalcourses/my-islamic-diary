@@ -1,0 +1,9 @@
+{
+  "name": "My Islamic Diary",
+  "short_name": "Islamic Diary",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E6F2EA",
+  "theme_color": "#0F5E4E",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

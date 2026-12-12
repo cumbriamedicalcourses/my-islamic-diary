@@ -1,0 +1,43 @@
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, firebaseReady } from './firebase.js';
+import Auth from './screens/Auth.jsx';
+import Today from './screens/Today.jsx';
+import Quran from './screens/Quran.jsx';
+import Journey from './screens/Journey.jsx';
+import { CalendarIcon, BookIcon, ChartIcon } from './icons.jsx';
+
+const TABS = [
+  { id: 'today', label: 'Today', Icon: CalendarIcon },
+  { id: 'quran', label: "Qur'an", Icon: BookIcon },
+  { id: 'journey', label: 'Journey', Icon: ChartIcon },
+];
+
+export default function App() {
+  const [user, setUser] = useState(undefined);
+  const [tab, setTab] = useState('today');
+
+  useEffect(() => (firebaseReady ? onAuthStateChanged(auth, setUser) : undefined), []);
+
+  if (!firebaseReady) return <p className="content">The app isn't connected to Firebase yet. Add the settings in .env.local.</p>;
+  if (user === undefined) return <p className="content muted" role="status">Loading…</p>;
+  if (!user) return <Auth />;
+
+  return (
+    <div className="shell">
+      {tab === 'today' && <Today user={user} />}
+      {tab === 'quran' && <Quran user={user} />}
+      {tab === 'journey' && <Journey user={user} />}
+      <nav className="nav" aria-label="Main">
+        <div className="nav-inner">
+          {TABS.map(({ id, label, Icon }) => (
+            <button key={id} type="button" aria-current={tab === id ? 'page' : undefined}
+              onClick={() => { setTab(id); window.scrollTo(0, 0); }}>
+              <Icon />{label}
+            </button>
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+}
