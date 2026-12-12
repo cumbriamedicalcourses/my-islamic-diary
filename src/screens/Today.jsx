@@ -5,6 +5,7 @@ import { PRAYERS, loadDay, saveDay, emptyDay } from '../data.js';
 import { dayKey, gregorianLabel, hijriLabel } from '../dates.js';
 import { CheckIcon, ResetIcon } from '../icons.jsx';
 import DailyVerse from '../DailyVerse.jsx';
+import PrayerTimesCard from './PrayerTimesCard.jsx';
 
 const DHIKR = [
   { id: 'subhanallah', label: 'SubhanAllah', goal: 33 },
@@ -61,6 +62,8 @@ export default function Today({ user }) {
       </div>
 
       <DailyVerse />
+
+      <PrayerTimesCard />
 
       <section className="card" aria-labelledby="prayers-h">
         <div className="row">

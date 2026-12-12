@@ -153,7 +153,8 @@ export default function Landing({ go }) {
       <footer className="l-footer">
         <div className="l-wrap l-footer-in">
           <span>© {new Date().getFullYear()} My Islamic Diary</span>
-          <a href="#privacy" onClick={(e) => { e.preventDefault(); go('privacy'); }}>Privacy policy</a>
+          <span style={{ display: 'flex', gap: 20 }}><a href="mailto:syedsabr@gmail.com">Contact</a>
+          <a href="#privacy" onClick={(e) => { e.preventDefault(); go('privacy'); }}>Privacy policy</a></span>
         </div>
       </footer>
     </div>
