@@ -1,7 +1,35 @@
+import { useState } from 'react';
 import DailyVerse from '../DailyVerse.jsx';
 import { StarMark, CheckIcon } from '../icons.jsx';
 
 const ic = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+const VIDEO_ID = 'B0iBIuqvIhw';
+function VideoGuide() {
+  const [play, setPlay] = useState(false);
+  return (
+    <div className="video-guide">
+      <div className="video-frame">
+        {play ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0`}
+            title="How to use My Islamic Diary"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" className="video-cover" onClick={() => setPlay(true)}>
+            <StarMark size={56} />
+            <span className="video-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+            <span className="video-label">Watch the guide</span>
+            <span className="video-meta">3 min 45 s · includes adding the app to your home screen</span>
+          </button>
+        )}
+      </div>
+      <p className="video-note">The video plays from YouTube. <a href={`https://youtu.be/${VIDEO_ID}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>
+    </div>
+  );
+}
+
 const FEATURES = [
   { title: 'Five daily prayers', body: 'Mark each prayer as on time or qadha, and watch your consistency grow.',
     icon: <svg {...ic}><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></svg> },
@@ -110,6 +138,9 @@ export default function Landing({ go }) {
               <li><span className="num">2</span><h3>Fill in your day</h3><p>Tap your prayers, count your dhikr, log your Qur'an and charity.</p></li>
               <li><span className="num">3</span><h3>Look back and grow</h3><p>See your week, your streaks and your reflections, and keep going.</p></li>
             </ol>
+            <h3 className="video-h">Watch how it works</h3>
+            <p className="l-sub" style={{ marginBottom: 24 }}>A short tour of every feature, and how to save the diary to your phone's home screen so it opens like an app.</p>
+            <VideoGuide />
           </div>
         </section>
 

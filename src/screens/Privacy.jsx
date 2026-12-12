@@ -29,6 +29,8 @@ export default function Privacy({ go }) {
         <p>You can ask for a copy of your data, ask us to correct or delete it, or complain to the Information Commissioner's Office (ico.org.uk). To make a request, email <a href="mailto:syedsabr@gmail.com">syedsabr@gmail.com</a>.</p>
         <h2>Cookies</h2>
         <p>We only use the storage needed to keep you signed in and to let the diary work offline. We do not use advertising or tracking cookies.</p>
+        <h2>The guide video</h2>
+        <p>The home page has a guide video hosted on YouTube. Nothing loads from YouTube until you press play. When you do, the video plays from youtube-nocookie.com and YouTube's own privacy policy applies.</p>
       </main>
     </div>
   );
