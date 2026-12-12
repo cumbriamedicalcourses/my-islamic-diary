@@ -4,6 +4,7 @@ import { auth } from '../firebase.js';
 import { PRAYERS, loadDay, saveDay, emptyDay } from '../data.js';
 import { dayKey, gregorianLabel, hijriLabel } from '../dates.js';
 import { CheckIcon, ResetIcon } from '../icons.jsx';
+import DailyVerse from '../DailyVerse.jsx';
 
 const DHIKR = [
   { id: 'subhanallah', label: 'SubhanAllah', goal: 33 },
@@ -58,6 +59,8 @@ export default function Today({ user }) {
         </div>
         <button type="button" className="link-btn" onClick={() => signOut(auth)}>Log out</button>
       </div>
+
+      <DailyVerse />
 
       <section className="card" aria-labelledby="prayers-h">
         <div className="row">
@@ -118,6 +121,18 @@ export default function Today({ user }) {
           <p className="muted small center">Sunnah, Ramadan or make-up</p>
         </section>
       </div>
+
+      <section className="card" aria-labelledby="charity-h">
+        <div className="row">
+          <h2 id="charity-h" className="h2">Charity</h2>
+          <button type="button" className="toggle" style={{ padding: '0 16px' }} aria-pressed={!!day.charity}
+            onClick={() => update({ charity: !day.charity })}>{day.charity ? 'Gave sadaqah today' : 'Not yet today'}</button>
+        </div>
+        <label htmlFor="charity-note" style={{ position: 'absolute', left: -9999 }}>Charity note</label>
+        <input id="charity-note" type="text" placeholder="What or who did you give to? (optional)" value={day.charityNote || ''}
+          onChange={(e) => update({ charityNote: e.target.value }, 800)} />
+        <p className="muted small">A smile, a meal or a donation: every good deed counts.</p>
+      </section>
 
       <section className="card">
         <label htmlFor="grat" className="h2">Alhamdulillah for…</label>

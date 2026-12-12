@@ -65,7 +65,8 @@ export default function Journey({ user }) {
 
       <section className="card" style={{ gap: 8 }}>
         <h2 className="h2">{selDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-        <p className="muted">{onTime} on time · {qadha} qadha · {s.pages || 0} pages of Qur'an{s.fasting ? ' · fasted' : ''}</p>
+        <p className="muted">{onTime} on time · {qadha} qadha · {s.pages || 0} pages of Qur'an{s.fasting ? ' · fasted' : ''}{s.charity ? ' · gave charity' : ''}</p>
+        {s.charityNote && (<><p className="label">Charity</p><p className="entry">{s.charityNote}</p></>)}
         <p className="label">Grateful for</p>
         <p className="entry">{s.gratitude || 'Nothing written.'}</p>
         <p className="label">Reflection</p>

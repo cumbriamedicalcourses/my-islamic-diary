@@ -17,8 +17,8 @@ const MESSAGES = {
 };
 const friendly = (e) => MESSAGES[e.code] || 'Something went wrong. Please try again.';
 
-export default function Auth() {
-  const [mode, setMode] = useState('signup');
+export default function Auth({ mode: initialMode = 'signup', go }) {
+  const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -64,6 +64,7 @@ export default function Auth() {
   return (
     <div className="shell">
       <header className="auth-hero">
+        {go && <button type="button" className="auth-back" onClick={() => go('')}>← Home</button>}
         <StarMark />
         <h1>My Islamic Diary</h1>
         <p>Your prayers, Qur'an, dhikr, fasts and reflections, gently kept in one place. Free for everyone.</p>
