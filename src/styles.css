@@ -193,3 +193,5 @@ input[type=text], input[type=email], input[type=password] { height: 46px; backgr
   .hero-ctas > * { flex: 1 1 100%; }
   .phone { width: 280px; }
 }
+.verse-intro { font-size: 13px; color: var(--muted); }
+.verse figcaption a { color: var(--green); font-weight: 500; }
