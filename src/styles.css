@@ -35,7 +35,7 @@ h1, h2 { font-family: Outfit, sans-serif; font-weight: 600; margin: 0; }
 .prayer.ontime { background: var(--green-soft); color: var(--green); border-color: var(--green); }
 .prayer.qadha { background: var(--qadha-bg); color: var(--qadha-ink); border-color: var(--qadha-line); }
 
-.dhikr { display: flex; align-items: center; gap: 14px; }
+.dhikr { display: flex; flex-direction: row; align-items: center; gap: 14px; }
 .dhikr .count { font-family: Outfit, sans-serif; font-size: 36px; font-weight: 600; line-height: 1; margin: 4px 0 0; }
 .round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #5E9C8C; background: transparent; color: var(--on-green); display: flex; align-items: center; justify-content: center; }
 .tap { width: 88px; height: 88px; border-radius: 50%; border: none; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 16px; flex-shrink: 0; }
@@ -203,3 +203,4 @@ input[type=text], input[type=email], input[type=password] { height: 46px; backgr
 .pt.sun b { color: var(--muted); }
 .pt-settings { display: flex; flex-direction: column; gap: 12px; }
 .sel { height: 46px; border: 1px solid var(--line-3); border-radius: 10px; padding: 0 10px; font-size: 15px; font-family: inherit; background: #fff; color: var(--ink); }
+.topbar .link-btn { white-space: nowrap; flex-shrink: 0; }
