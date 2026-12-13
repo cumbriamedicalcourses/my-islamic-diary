@@ -13,7 +13,7 @@ export default function Privacy({ go }) {
         <h2>What we collect</h2>
         <ul>
           <li><b>Account details:</b> your name, email address, and if you sign in with Google, your Google account name.</li>
-          <li><b>Your diary:</b> what you record in the app, such as prayers, dhikr counts, Qur'an pages, fasting, charity notes, gratitude, reflections and goals.</li>
+          <li><b>Your diary:</b> what you record in the app, such as prayers, night prayer, dhikr and tasbeeh counts, Qur'an pages, fasting, charity notes, gratitude, reflections and goals.</li>
         </ul>
         <h2>Your location</h2>
         <p>If you choose to see prayer times, your browser shares your approximate location with the app. It is saved only on your own device to calculate the times, and is not sent to us or stored in your account.</p>

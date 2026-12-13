@@ -65,7 +65,20 @@ export default function Journey({ user }) {
 
       <section className="card" style={{ gap: 8 }}>
         <h2 className="h2">{selDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-        <p className="muted">{onTime} on time · {qadha} qadha · {s.pages || 0} pages of Qur'an{s.fasting ? ' · fasted' : ''}{s.charity ? ' · gave charity' : ''}</p>
+        <p className="muted">{[
+          `${onTime} on time`, `${qadha} qadha`, `${s.pages || 0} pages of Qur'an`,
+          s.night?.prayed && `night prayer${s.night.rakahs ? ` (${s.night.rakahs} rak'ahs)` : ''}`,
+          s.night?.witr && 'Witr', s.fasting && 'fasted', s.charity && 'gave charity',
+        ].filter(Boolean).join(' · ')}</p>
+        {(s.adhkar?.morning || s.adhkar?.evening || s.adhkar?.other || s.tasbeeh > 0) && (
+          <>
+            <p className="label">Dhikr</p>
+            <p className="entry">{[
+              s.adhkar?.morning && 'Morning adhkar', s.adhkar?.evening && 'Evening adhkar',
+              s.adhkar?.other && (s.adhkarNote || 'Other dhikr'), s.tasbeeh > 0 && `Tasbeeh ${s.tasbeeh}`,
+            ].filter(Boolean).join(' · ')}</p>
+          </>
+        )}
         {s.charityNote && (<><p className="label">Charity</p><p className="entry">{s.charityNote}</p></>)}
         <p className="label">Grateful for</p>
         <p className="entry">{s.gratitude || 'Nothing written.'}</p>

@@ -4,7 +4,7 @@ import { db } from './firebase.js';
 export const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
 export const emptyDay = () => ({
-  prayers: {}, dhikr: {}, pages: 0, fasting: false, charity: false, charityNote: '', gratitude: '', reflection: '',
+  prayers: {}, tasbeeh: 0, adhkar: {}, adhkarNote: '', night: {}, pages: 0, fasting: false, charity: false, charityNote: '', gratitude: '', reflection: '',
 });
 
 const dayRef = (uid, key) => doc(db, 'users', uid, 'days', key);

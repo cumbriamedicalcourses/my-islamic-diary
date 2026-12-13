@@ -31,11 +31,11 @@ function VideoGuide() {
 }
 
 const FEATURES = [
-  { title: 'Five daily prayers', body: 'Mark each prayer as on time or qadha, and watch your consistency grow.',
+  { title: 'Five daily prayers', body: 'Mark each prayer as on time or qadha, and record your night prayer and Witr.',
     icon: <svg {...ic}><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></svg> },
   { title: "Qur'an and khatm", body: 'Log the pages you read each day and tick off all 30 juz towards your next khatm.',
     icon: <svg {...ic}><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z" /><path d="M12 6v14" /></svg> },
-  { title: 'Dhikr counter', body: 'SubhanAllah, Alhamdulillah, Allahu Akbar and Astaghfirullah, counted with a single tap.',
+  { title: 'Dhikr and tasbeeh', body: 'Tick off your morning and evening adhkar, note any other dhikr, and count tasbeeh with a single tap.',
     icon: <svg {...ic}><circle cx="12" cy="5" r="2" /><circle cx="6" cy="10" r="2" /><circle cx="18" cy="10" r="2" /><circle cx="8" cy="17" r="2" /><circle cx="16" cy="17" r="2" /></svg> },
   { title: 'Fasting', body: 'Keep a record of Ramadan, Sunnah and make-up fasts.',
     icon: <svg {...ic}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg> },
@@ -72,7 +72,7 @@ function PhonePreview() {
           </div>
         </div>
         <div className="card dark" style={{ padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1 }}><b style={{ fontFamily: 'Outfit', fontSize: 14 }}>Dhikr</b><p className="phone-count">21<span> / 33</span></p></div>
+          <div style={{ flex: 1 }}><b style={{ fontFamily: 'Outfit', fontSize: 14 }}>Tasbeeh</b><p className="phone-count">21<span> / 33</span></p></div>
           <span className="tap" style={{ width: 56, height: 56, fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Tap</span>
         </div>
         <div className="two" style={{ gap: 8 }}>
@@ -135,7 +135,7 @@ export default function Landing({ go }) {
             <h2 id="how-h" className="l-h2">How it works</h2>
             <ol className="steps">
               <li><span className="num">1</span><h3>Create your free account</h3><p>Sign up with your email or Google in under a minute.</p></li>
-              <li><span className="num">2</span><h3>Fill in your day</h3><p>Tap your prayers, count your dhikr, log your Qur'an and charity.</p></li>
+              <li><span className="num">2</span><h3>Fill in your day</h3><p>Tap your prayers, tick your dhikr, log your Qur'an and charity.</p></li>
               <li><span className="num">3</span><h3>Look back and grow</h3><p>See your week, your streaks and your reflections, and keep going.</p></li>
             </ol>
             <h3 className="video-h">Watch how it works</h3>

@@ -221,3 +221,21 @@ input[type=text], input[type=email], input[type=password] { height: 46px; backgr
 .video-meta { font-size: 14px; opacity: .85; max-width: 16em; line-height: 1.4; }
 .video-note { text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0 0; }
 .video-note a { color: #0F5E4E; font-weight: 600; }
+
+/* Tasbeeh targets, dhikr ticks and night prayer */
+.targets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.targets .muted { margin-right: 4px; }
+.targets button { min-height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #5E9C8C; background: transparent; color: var(--on-green-muted); font-size: 13px; font-weight: 600; font-family: inherit; }
+.targets button[aria-pressed="true"] { background: var(--on-green); color: var(--green); border-color: var(--on-green); }
+.adhkar { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 14px; margin-top: 4px; }
+.label-dark { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--on-green-muted); }
+.tick { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; cursor: pointer; position: relative; }
+.tick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tick .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #8FC1B3; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; }
+.tick .box svg { width: 14px; height: 14px; }
+.tick input:checked + .box { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.tick input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
+.card.dark input.dark-input { background: rgba(255,255,255,.1); border: 1px solid #5E9C8C; color: var(--on-green); }
+.dark-input::placeholder { color: var(--on-green-muted); opacity: .8; }
+.small-stepper { gap: 14px; }
+.small-stepper .big { min-width: 28px; text-align: center; }
