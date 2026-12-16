@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { signOut } from 'firebase/auth';
 import { auth } from '../firebase.js';
 import { PRAYERS, loadDay, saveDay, emptyDay } from '../data.js';
-import { dayKey, gregorianLabel, hijriLabel } from '../dates.js';
+import { dayKey, addDays, gregorianLabel, hijriLabel } from '../dates.js';
 import { CheckIcon, ResetIcon } from '../icons.jsx';
 import DailyVerse from '../DailyVerse.jsx';
 import PrayerTimesCard from './PrayerTimesCard.jsx';
@@ -17,8 +17,9 @@ const TARGET_KEY = 'mid-tasbeeh-target';
 const NEXT = { undefined: 'ontime', ontime: 'qadha', qadha: null, null: 'ontime' };
 const STATUS = { ontime: 'On time', qadha: 'Qadha' };
 
-export default function Today({ user }) {
-  const [key] = useState(() => dayKey());
+export default function Today({ user, date, onDate }) {
+  const key = dayKey(date);
+  const isToday = key === dayKey();
   const [day, setDay] = useState(null);
   const [target, setTarget] = useState(() => {
     const saved = localStorage.getItem(TARGET_KEY);
@@ -32,7 +33,7 @@ export default function Today({ user }) {
   }, [user.uid, key]);
 
   function persist(patch, delay = 0) {
-    const field = Object.keys(patch)[0];
+    const field = `${key}:${Object.keys(patch)[0]}`;
     clearTimeout(timers.current[field]);
     setSaveState('Saving…');
     timers.current[field] = setTimeout(() => {
@@ -65,21 +66,33 @@ export default function Today({ user }) {
     update({ tasbeeh: next }, 600);
   }
   const first = (user.displayName || '').split(' ')[0];
-  const hijri = hijriLabel();
+  const hijri = hijriLabel(date);
 
   return (
     <main className="content">
       <div className="topbar">
         <div>
-          <p className="muted">{gregorianLabel()}{hijri && ` · ${hijri}`}</p>
-          <h1 className="h1">Assalamu alaikum{first && `, ${first}`}</h1>
+          <p className="muted">{isToday ? `${gregorianLabel(date)}${hijri ? ` · ${hijri}` : ''}` : hijri}</p>
+          <h1 className="h1">{isToday ? `Assalamu alaikum${first ? `, ${first}` : ''}` : gregorianLabel(date)}</h1>
         </div>
         <button type="button" className="link-btn" onClick={() => signOut(auth)}>Log out</button>
       </div>
 
-      <DailyVerse />
+      <nav className="daynav" aria-label="Choose day">
+        <button type="button" onClick={() => onDate(addDays(date, -1))}>‹ Previous</button>
+        {isToday
+          ? <span className="muted small">Today</span>
+          : <button type="button" className="daynav-today" onClick={() => onDate(null)}>Back to today</button>}
+        <button type="button" disabled={isToday} onClick={() => onDate(addDays(date, 1))}>Next ›</button>
+      </nav>
 
-      <PrayerTimesCard />
+      {isToday ? (
+        <DailyVerse />
+      ) : (
+        <p className="past-note" role="status">You're editing a past day. Changes save to {gregorianLabel(date)}, so you can mark a prayer you made up later as qadha.</p>
+      )}
+
+      {isToday && <PrayerTimesCard />}
 
       <section className="card" aria-labelledby="prayers-h">
         <div className="row">

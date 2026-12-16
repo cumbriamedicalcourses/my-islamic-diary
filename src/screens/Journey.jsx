@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { PRAYERS, loadDays, prayedCount, emptyDay } from '../data.js';
 import { dayKey, addDays } from '../dates.js';
 
-export default function Journey({ user }) {
+export default function Journey({ user, onOpenDay }) {
   const [days, setDays] = useState(null);
-  const [sel, setSel] = useState(6);
   const today = new Date();
 
   useEffect(() => {
@@ -29,11 +28,6 @@ export default function Journey({ user }) {
   const monthPrefix = dayKey(today).slice(0, 7);
   const fastsMonth = Object.entries(days).filter(([k, v]) => k.startsWith(monthPrefix) && v.fasting).length;
 
-  const selDate = week[sel];
-  const s = get(selDate);
-  const onTime = PRAYERS.filter((p) => s.prayers[p] === 'ontime').length;
-  const qadha = PRAYERS.filter((p) => s.prayers[p] === 'qadha').length;
-
   return (
     <main className="content">
       <h1 className="h1">My journey</h1>
@@ -49,9 +43,9 @@ export default function Journey({ user }) {
           {week.map((d, i) => {
             const day = get(d);
             return (
-              <button key={i} type="button" className="day" aria-pressed={i === sel}
-                aria-label={`${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}: ${prayedCount(day)} of 5 prayers`}
-                onClick={() => setSel(i)}>
+              <button key={i} type="button" className="day" aria-current={i === 6 ? 'date' : undefined}
+                aria-label={`Open ${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}: ${prayedCount(day)} of 5 prayers`}
+                onClick={() => onOpenDay(d)}>
                 {d.toLocaleDateString('en-GB', { weekday: 'short' })}
                 <span className="dots" aria-hidden="true">
                   {PRAYERS.map((p) => <span key={p} className={day.prayers[p] || ''} />)}
@@ -60,30 +54,14 @@ export default function Journey({ user }) {
             );
           })}
         </div>
-        <p className="muted small">Each dot is one prayer: green on time, gold qadha. Tap a day to see its entry.</p>
+        <p className="muted small">Each dot is one prayer: green on time, gold qadha. Tap a day to open it, add a qadha prayer or change anything.</p>
       </section>
 
-      <section className="card" style={{ gap: 8 }}>
-        <h2 className="h2">{selDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-        <p className="muted">{[
-          `${onTime} on time`, `${qadha} qadha`, `${s.pages || 0} pages of Qur'an`,
-          s.night?.prayed && `night prayer${s.night.rakahs ? ` (${s.night.rakahs} rak'ahs)` : ''}`,
-          s.night?.witr && 'Witr', s.fasting && 'fasted', s.charity && 'gave charity',
-        ].filter(Boolean).join(' · ')}</p>
-        {(s.adhkar?.morning || s.adhkar?.evening || s.adhkar?.other || s.tasbeeh > 0) && (
-          <>
-            <p className="label">Dhikr</p>
-            <p className="entry">{[
-              s.adhkar?.morning && 'Morning adhkar', s.adhkar?.evening && 'Evening adhkar',
-              s.adhkar?.other && (s.adhkarNote || 'Other dhikr'), s.tasbeeh > 0 && `Tasbeeh ${s.tasbeeh}`,
-            ].filter(Boolean).join(' · ')}</p>
-          </>
-        )}
-        {s.charityNote && (<><p className="label">Charity</p><p className="entry">{s.charityNote}</p></>)}
-        <p className="label">Grateful for</p>
-        <p className="entry">{s.gratitude || 'Nothing written.'}</p>
-        <p className="label">Reflection</p>
-        <p className="entry">{s.reflection || 'Nothing written.'}</p>
+      <section className="card" style={{ gap: 10 }}>
+        <label htmlFor="pick-day" className="h2">Open an earlier day</label>
+        <input id="pick-day" type="date" className="date-input" max={dayKey(today)}
+          onChange={(e) => { if (e.target.value) { const [y, m, dd] = e.target.value.split('-').map(Number); onOpenDay(new Date(y, m - 1, dd)); } }} />
+        <p className="muted small">Choose any date to fill in or update that day's diary.</p>
       </section>
     </main>
   );

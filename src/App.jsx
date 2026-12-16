@@ -7,6 +7,7 @@ import Privacy from './screens/Privacy.jsx';
 import Today from './screens/Today.jsx';
 import Quran from './screens/Quran.jsx';
 import Journey from './screens/Journey.jsx';
+import { dayKey } from './dates.js';
 import { CalendarIcon, BookIcon, ChartIcon } from './icons.jsx';
 
 const TABS = [
@@ -18,6 +19,8 @@ const TABS = [
 export default function App() {
   const [user, setUser] = useState(undefined);
   const [tab, setTab] = useState('today');
+  const [viewDate, setViewDate] = useState(null);
+  const openDay = (d) => { setViewDate(d && dayKey(d) !== dayKey() ? d : null); setTab('today'); window.scrollTo(0, 0); };
   const [route, setRoute] = useState(() => window.location.hash.slice(1));
 
   useEffect(() => {
@@ -39,14 +42,14 @@ export default function App() {
 
   return (
     <div className="shell">
-      {tab === 'today' && <Today user={user} />}
+      {tab === 'today' && (() => { const d = viewDate || new Date(); return <Today key={dayKey(d)} user={user} date={d} onDate={openDay} />; })()}
       {tab === 'quran' && <Quran user={user} />}
-      {tab === 'journey' && <Journey user={user} />}
+      {tab === 'journey' && <Journey user={user} onOpenDay={openDay} />}
       <nav className="nav" aria-label="Main">
         <div className="nav-inner">
           {TABS.map(({ id, label, Icon }) => (
             <button key={id} type="button" aria-current={tab === id ? 'page' : undefined}
-              onClick={() => { setTab(id); window.scrollTo(0, 0); }}>
+              onClick={() => { setTab(id); if (id === 'today') setViewDate(null); window.scrollTo(0, 0); }}>
               <Icon />{label}
             </button>
           ))}
