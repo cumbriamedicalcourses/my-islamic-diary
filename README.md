@@ -1,6 +1,6 @@
 # My Islamic Diary
 
-A free, private Islamic diary web app: five prayers (on time or qadha), dhikr counter, Qur'an pages and khatm progress, fasting, gratitude and reflections, Ramadan goals, and a 7-day journey view.
+A free, private Islamic diary web app: five prayers (on time or qadha), dhikr counter, Qur'an pages and khatm progress, fasting, gratitude and reflections, Ramadan goals, and a journey view with a month calendar and a list of prayers to make up.
 
 Built with React + Vite. Sign-in and data storage use Firebase (Authentication + Cloud Firestore).
 
@@ -22,4 +22,5 @@ Paste `firestore.rules` into Firebase console > Firestore Database > Rules, then
 
 - `users/{uid}`: profile (`name`)
 - `users/{uid}/days/{YYYY-MM-DD}`: `prayers` (`{Fajr: 'ontime' | 'qadha'}`), `dhikr` (counts by phrase), `pages`, `fasting`, `gratitude`, `reflection`
+- `users/{uid}/meta/makeup`: `owed` and `done` (`[{day: 'YYYY-MM-DD' | null, prayer}]`), `left` (days with gaps the person chose to leave)
 - `users/{uid}/meta/quran`: `juz` (`{1: true, ...}`), `goals` (`[{text, done}]`)

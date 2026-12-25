@@ -25,3 +25,9 @@ export function hijriLabel(d = new Date()) {
     return '';
   }
 }
+
+// Reads a YYYY-MM-DD key back as a local date.
+export function parseKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
