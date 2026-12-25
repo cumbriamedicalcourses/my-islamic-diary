@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PRAYERS, loadDay, loadDays, loadMakeUp, saveMakeUp, daysWithGaps, samePrayer, prayedCount, emptyDay } from '../data.js';
-import { dayKey, addDays, gregorianLabel } from '../dates.js';
+import { dayKey, addDays, parseKey, gregorianLabel } from '../dates.js';
 import MonthCalendar from './MonthCalendar.jsx';
 import { MakeUpList, GapReview } from './MakeUp.jsx';
 
@@ -9,15 +9,16 @@ const LOOK_BACK = 60;
 const KEEP_DONE = 10;
 const monthStart = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
 
-export default function Journey({ user, onOpenDay }) {
+export default function Journey({ user, nav, open, replace, onOpenDay }) {
   const [days, setDays] = useState(null);
   const [makeUp, setMakeUp] = useState(null);
   const [makeUpFailed, setMakeUpFailed] = useState(false);
-  const [month, setMonth] = useState(() => monthStart(new Date()));
   const [loadedMonths, setLoadedMonths] = useState({});
-  const [view, setView] = useState('journey');
   const [saveState, setSaveState] = useState('');
   const today = new Date();
+  const view = nav.view || 'journey';
+  const month = nav.month ? parseKey(nav.month) : monthStart(today);
+  const setMonth = (d) => replace({ ...nav, month: dayKey(d) });
   const todayKey = dayKey(today);
   const fromKey = dayKey(addDays(today, -LOOK_BACK));
 
@@ -55,7 +56,8 @@ export default function Journey({ user, onOpenDay }) {
   if (!days) return <main className="content"><p className="muted" role="status">Loading…</p></main>;
 
   const get = (d) => days[dayKey(d)] || emptyDay();
-  const go = (v) => { setView(v); setSaveState(''); window.scrollTo(0, 0); };
+  const go = (v) => { setSaveState(''); open({ tab: 'journey', view: v }); };
+  const back = () => { setSaveState(''); window.history.back(); };
 
   // A prayer since marked on its own day page no longer needs making up.
   const stillOwed = (o) => !o.day || !days[o.day]?.prayers[o.prayer];
@@ -102,12 +104,15 @@ export default function Journey({ user, onOpenDay }) {
     return '';
   }
 
+  if (view !== 'journey' && !makeUp) {
+    return <main className="content"><p className="muted" role="status">{makeUpFailed ? "Your list couldn't be loaded. Check your connection and open Journey again." : 'Loading…'}</p></main>;
+  }
   if (view === 'list') {
     return <MakeUpList owed={owed} done={makeUp.done} gapCount={gaps.length} status={saveState}
-      onBack={() => go('journey')} onReview={() => go('gaps')} onTick={tick} onUndo={undo} onRemove={remove} onAdd={add} />;
+      onBack={back} onReview={() => go('gaps')} onTick={tick} onUndo={undo} onRemove={remove} onAdd={add} />;
   }
   if (view === 'gaps') {
-    return <GapReview gaps={gaps} status={saveState} onBack={() => go('list')}
+    return <GapReview gaps={gaps} status={saveState} onBack={back}
       onAdd={(g) => save({ owed: [...owed, ...g.prayers.map((prayer) => ({ day: g.day, prayer }))] })}
       onLeave={(g) => save({ left: [...makeUp.left, g.day] })} />;
   }
